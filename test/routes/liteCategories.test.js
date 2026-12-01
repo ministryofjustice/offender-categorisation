@@ -146,27 +146,6 @@ describe('assessment', () => {
           prisonId: 'BXI',
           transactionalClient: mockTransactionalClient,
         })
-
-        test('Post form page - validation error redisplay shows assessor display name', () => {
-          formService.getLiteCategorisation.mockResolvedValue({
-            bookingId: 12,
-            sequence: 4,
-            assessedBy: 'categoriser',
-            category: 'D',
-            assessmentCommittee: 'GOV',
-            placementPrisonId: 'SYI',
-          })
-          userService.getUserByUserId.mockResolvedValue({ displayNameAlternative: 'Fred Perry' })
-
-          return request(app)
-            .post(`/approve/12`)
-            .send({})
-            .expect(200)
-            .expect('Content-Type', /html/)
-            .expect(res => {
-              expect(res.text).toContain('Fred Perry')
-            })
-        })
       })
   })
 })
@@ -257,6 +236,27 @@ describe('approve', () => {
           ...userInput,
           transactionalClient: mockTransactionalClient,
         })
+      })
+  })
+
+  test('Post form page - validation error redisplay shows assessor display name', () => {
+    formService.getLiteCategorisation.mockResolvedValue({
+      bookingId: 12,
+      sequence: 4,
+      assessedBy: 'categoriser',
+      category: 'D',
+      assessmentCommittee: 'GOV',
+      placementPrisonId: 'SYI',
+    })
+    userService.getUserByUserId.mockResolvedValue({ displayNameAlternative: 'Fred Perry' })
+
+    return request(app)
+      .post(`/approve/12`)
+      .send({})
+      .expect(200)
+      .expect('Content-Type', /html/)
+      .expect(res => {
+        expect(res.text).toContain('Fred Perry')
       })
   })
 
