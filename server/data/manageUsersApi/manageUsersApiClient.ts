@@ -98,9 +98,6 @@ function manageUsersApiPostBuilder(token: string) {
         .timeout(timeoutSpec)
       return result.body
     } catch (error) {
-      if (error?.status === 404) {
-        return undefined
-      }
       const sanitisedError = getSanitisedError(error)
       logger.error({ ...sanitisedError, path }, 'Error calling oauth')
       throw sanitisedError
