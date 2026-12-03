@@ -219,7 +219,7 @@ const isOpenCategory = cat => {
 const removeLeadingZerosFromDate = date => date.replace(/^0+/, '')?.replace(/\/0/g, '/')
 
 const formatDateForValidation = date => {
-  if (!date.day || !date.month || !date.year) {
+  if (!date || !date.day || !date.month || !date.year) {
     return undefined
   }
 

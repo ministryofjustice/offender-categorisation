@@ -56,7 +56,7 @@ describe('Categoriser Done page', () => {
         startDates: [sentenceStartDates.B2345XY, sentenceStartDates.B2345YZ],
       })
 
-      cy.task('stubGetStaffDetailsByUsernameList', { usernames: [CATEGORISER_USER.username, SUPERVISOR_USER.username] })
+      cy.task('stubGetUsersByUsername', { usernames: [CATEGORISER_USER.username, SUPERVISOR_USER.username] })
     })
 
     beforeEach(() => {
@@ -108,8 +108,8 @@ describe('Categoriser Done page', () => {
         {
           columnName: 'Approved by',
           expectedValues: [
-            'Lastname_supervisor_user, Firstname_supervisor_user',
-            'Lastname_supervisor_user, Firstname_supervisor_user',
+            'lastName_supervisor_user, firstName_supervisor_user',
+            'lastName_supervisor_user, firstName_supervisor_user',
           ],
         },
         { columnName: 'Category', expectedValues: ['C', 'C'] },
