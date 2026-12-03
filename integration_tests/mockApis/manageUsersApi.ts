@@ -90,7 +90,7 @@ const stubGetUsersByUsername = ({ usernames } = { usernames: [] }): SuperAgentRe
             {
               staffId: 123,
               username,
-              name: `lastName_${username}, firstName_${username}`,
+              name: `lastName_${username.toLowerCase()}, firstName_${username.toLowerCase()}`,
               email: 'itaguser@syscon.net',
               activeCaseLoadId: 'LEI',
             },

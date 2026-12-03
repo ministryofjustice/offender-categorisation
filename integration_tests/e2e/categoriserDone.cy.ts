@@ -55,13 +55,14 @@ describe('Categoriser Done page', () => {
         bookingIds: [11, 12],
         startDates: [sentenceStartDates.B2345XY, sentenceStartDates.B2345YZ],
       })
+
+      cy.task('stubGetUsersByUsername', { usernames: [CATEGORISER_USER.username, SUPERVISOR_USER.username] })
     })
 
     beforeEach(() => {
       cy.stubLogin({
         user: CATEGORISER_USER,
       })
-      cy.task('stubGetUsersByUsername', { usernames: [CATEGORISER_USER.username, SUPERVISOR_USER.username] })
       cy.signIn()
     })
 
@@ -107,8 +108,8 @@ describe('Categoriser Done page', () => {
         {
           columnName: 'Approved by',
           expectedValues: [
-            'lastName_SUPERVISOR_USER, firstName_SUPERVISOR_USER',
-            'lastName_SUPERVISOR_USER, firstName_SUPERVISOR_USER',
+            'lastName_supervisor_user, firstName_supervisor_user',
+            'lastName_supervisor_user, firstName_supervisor_user',
           ],
         },
         { columnName: 'Category', expectedValues: ['C', 'C'] },

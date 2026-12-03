@@ -328,16 +328,11 @@ module.exports = function createOffendersService(
 
         const decoratedResults = await Promise.all(
           matchedCategorisations.map(async o => {
-            const approverNameFromNomis =
-              o.approverLastName && o.approverFirstName
-                ? `${properCaseName(o.approverLastName)}, ${properCaseName(o.approverFirstName)}`
-                : null
-
             // For the approver, preferably use the username stored in PG, and fallback
             // to the unreliable Nomis modify_username for early cats before the approved_by column was created
             const approver = o.dbRecord.approvedBy
-              ? userDetailFromElite[o.dbRecord.approvedBy]?.name || approverNameFromNomis || o.dbRecord.approvedBy
-              : approverNameFromNomis
+              ? userDetailFromElite[o.dbRecord.approvedBy]?.name
+              : `${properCaseName(o.approverLastName)}, ${properCaseName(o.approverFirstName)}`
 
             return {
               ...o,

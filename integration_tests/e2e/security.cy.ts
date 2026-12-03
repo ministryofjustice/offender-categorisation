@@ -161,8 +161,8 @@ context('Security', () => {
         {
           columnName: 'Reviewed by',
           expectedValues: [
-            'lastName_SECURITY_USER, firstName_SECURITY_USER',
-            'lastName_SECURITY_USER, firstName_SECURITY_USER',
+            'lastName_security_user, firstName_security_user',
+            'lastName_security_user, firstName_security_user',
           ],
         },
         { columnName: 'Type', expectedValues: ['Initial', 'Recat'] },
@@ -259,8 +259,8 @@ context('Security', () => {
         {
           columnName: 'Referred by',
           expectedValues: [
-            'lastName_SECURITY_USER, firstName_SECURITY_USER',
-            'lastName_SECURITY_USER, firstName_SECURITY_USER',
+            'lastName_security_user, firstName_security_user',
+            'lastName_security_user, firstName_security_user',
           ],
         },
       ].forEach(cy.checkTableColumnTextValues)

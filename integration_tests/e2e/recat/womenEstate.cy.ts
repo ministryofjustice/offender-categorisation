@@ -131,13 +131,13 @@ describe("Women's estate recategorisation", () => {
     taskListPage.validateSecurityReferralDate(new Date())
 
     cy.task('stubSubmitSecurityReview', { bookingId: testBookingId })
+    cy.task('stubGetUsersByUsername', {
+      usernames: [FEMALE_RECAT_USER.username, FEMALE_SECURITY_USER.username],
+    })
     cy.task('stubGetOffenderDetailsByOffenderNoList', { offenderNumbers: [testOffenderNumber] })
 
     cy.stubLogin({
       user: FEMALE_SECURITY_USER,
-    })
-    cy.task('stubGetUsersByUsername', {
-      usernames: [FEMALE_RECAT_USER.username, FEMALE_SECURITY_USER.username],
     })
     cy.signIn()
 
@@ -149,7 +149,7 @@ describe("Women's estate recategorisation", () => {
       },
       {
         columnName: 'Referred by',
-        expectedValues: ['lastName_FEMALE_RECAT_USER, firstName_FEMALE_RECAT_USER'],
+        expectedValues: ['lastName_female_recat_user, firstName_female_recat_user'],
       },
       {
         columnName: 'Type',

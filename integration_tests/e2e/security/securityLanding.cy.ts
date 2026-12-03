@@ -130,13 +130,13 @@ describe('Security Landing', () => {
       },
     )
 
+    cy.task('stubGetUsersByUsername', {
+      usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
+    })
     cy.task('stubGetOffenderDetailsByOffenderNoList', { offenderNumbers: [testOffenderNumber] })
 
     cy.stubLogin({
       user: SECURITY_USER,
-    })
-    cy.task('stubGetUsersByUsername', {
-      usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
     })
     cy.signIn()
 
@@ -148,7 +148,7 @@ describe('Security Landing', () => {
       },
       {
         columnName: 'Referred by',
-        expectedValues: ['lastName_SECURITY_USER, firstName_SECURITY_USER'],
+        expectedValues: ['lastName_security_user, firstName_security_user'],
       },
     ])
     securityHomePage.getStartButton({ bookingId: testBookingId }).click()

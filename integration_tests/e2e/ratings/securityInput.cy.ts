@@ -231,15 +231,15 @@ describe('Security Input', () => {
         it('should allow a security user to complete their assessment', () => {
           cy.task('stubSubmitSecurityReview', { bookingId })
           cy.task('stubGetOffenderDetailsByOffenderNoList', { offenderNumbers: ['B2345YZ'] })
+          cy.task('stubGetUsersByUsername', {
+            usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
+          })
 
           taskListPage.signOut().click()
           Page.verifyOnPage(AuthSignInPage)
 
           cy.stubLogin({
             user: SECURITY_USER,
-          })
-          cy.task('stubGetUsersByUsername', {
-            usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
           })
           cy.signIn()
 
@@ -251,7 +251,7 @@ describe('Security Input', () => {
             },
             {
               columnName: 'Referred by',
-              expectedValues: ['lastName_CATEGORISER_USER, firstName_CATEGORISER_USER'],
+              expectedValues: ['lastName_categoriser_user, firstName_categoriser_user'],
             },
           ])
           securityHomePage.getStartButton({ bookingId }).click()
@@ -281,14 +281,14 @@ describe('Security Input', () => {
           beforeEach(() => {
             cy.task('stubSubmitSecurityReview', { bookingId })
             cy.task('stubGetOffenderDetailsByOffenderNoList', { offenderNumbers: ['B2345YZ'] })
+            cy.task('stubGetUsersByUsername', {
+              usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
+            })
 
             taskListPage.signOut().click()
 
             cy.stubLogin({
               user: SECURITY_USER,
-            })
-            cy.task('stubGetUsersByUsername', {
-              usernames: [CATEGORISER_USER.username, SECURITY_USER.username],
             })
             cy.signIn()
 

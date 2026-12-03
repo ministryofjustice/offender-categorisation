@@ -74,7 +74,6 @@ Cypress.Commands.add('stubLogin', ({ user }: { user: UserAccount }) => {
   cy.task('manageDetails')
   cy.task('stubGetUser', { user, caseloadId: user.workingCaseload.id })
   cy.task('stubGetUserCaseload', { user, caseloads: user.caseloads })
-  cy.task('stubGetUsersByUsername')
   cy.task('stubGetPomByOffenderNo')
 })
 
